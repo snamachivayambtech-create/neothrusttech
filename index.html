@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Neo Thrust Tech</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Poppins;}
+body{background:#000;color:#fff;overflow-x:hidden}
+
+/* PARTICLES */
+#particles{position:fixed;width:100%;height:100%;z-index:-1}
+
+/* NAV */
+nav{
+display:flex;justify-content:space-between;
+padding:15px 30px;position:fixed;width:100%;
+background:rgba(0,0,0,0.7);backdrop-filter:blur(10px);
+}
+nav h1{color:red}
+nav a{color:white;margin-left:15px;text-decoration:none}
+
+/* HERO */
+.hero{
+height:100vh;display:flex;justify-content:center;align-items:center;
+text-align:center;padding:20px;
+}
+.hero h1{font-size:45px;animation:fadeIn 2s}
+.hero p{color:#aaa;margin-top:10px}
+.btn{
+margin-top:20px;padding:12px 25px;
+background:red;border:none;color:white;cursor:pointer;
+}
+
+/* SECTION */
+section{padding:70px 20px;text-align:center}
+
+/* PROJECTS */
+.projects{
+display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px
+}
+.card{
+background:#111;border-radius:10px;overflow:hidden;
+transition:.3s;box-shadow:0 0 10px rgba(255,0,0,0.5)
+}
+.card:hover{
+transform:scale(1.05);
+box-shadow:0 0 30px red
+}
+.card img{width:100%;height:180px;object-fit:cover}
+.card p{padding:10px}
+
+/* TEAM */
+.team{
+display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+gap:15px
+}
+.member{
+background:#111;padding:15px;border-radius:10px;
+transition:.3s;box-shadow:0 0 10px rgba(0,0,255,0.5)
+}
+.member:hover{
+transform:scale(1.05);
+box-shadow:0 0 30px cyan
+}
+h3{color:red;margin:25px 0 10px}
+
+/* CONTACT */
+form input,form textarea{
+width:90%;padding:10px;margin:8px;border:none;border-radius:5px
+}
+form button{
+padding:10px 20px;background:red;color:white;border:none;cursor:pointer
+}
+
+/* CHATBOT */
+.chatbox{
+position:fixed;bottom:20px;right:20px;
+width:260px;background:#111;border-radius:10px;padding:10px;
+box-shadow:0 0 15px #0ff
+}
+.chatbox h4{font-size:14px}
+.chatlog{
+height:120px;overflow-y:auto;font-size:12px;margin:5px 0
+}
+.chatlog p{margin:3px 0}
+.chatbox input{
+width:100%;padding:5px;border:none;border-radius:5px
+}
+
+/* ANIMATION */
+@keyframes fadeIn{
+from{opacity:0;transform:translateY(20px)}
+to{opacity:1;transform:translateY(0)}
+}
+
+/* MOBILE */
+@media(max-width:600px){
+.hero h1{font-size:28px}
+nav{padding:10px}
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="particles"></canvas>
+
+<nav>
+<h1>Neo Thrust Tech</h1>
+<div>
+<a href="#home">Home</a>
+<a href="#projects">Projects</a>
+<a href="#team">Team</a>
+<a href="#contact">Contact</a>
+</div>
+</nav>
+
+<div class="hero" id="home">
+<div>
+<h1>🚀 Neo Thrust Tech</h1>
+<p>AI • EV • Embedded Systems</p>
+<button class="btn" onclick="scrollToSection()">Explore</button>
+</div>
+</div>
+
+<section id="projects">
+<h2>Projects</h2>
+<div class="projects">
+
+<div class="card">
+<img src="https://source.unsplash.com/400x300/?artificial-intelligence" />
+<p>AI Smart Glasses</p>
+</div>
+
+<div class="card">
+<img src="https://source.unsplash.com/400x300/?electric-car" />
+<p>EV Smart Braking</p>
+</div>
+
+<div class="card">
+<img src="https://source.unsplash.com/400x300/?security-camera" />
+<p>AI Surveillance</p>
+</div>
+
+</div>
+</section>
+
+<section id="team">
+<h2>Team</h2>
+
+<h3>Leadership</h3>
+<div class="team">
+<div class="member">Namachivayam.S<br>CEO & Founder</div>
+<div class="member">Kaviyarsi<br>CTO</div>
+</div>
+
+<h3>Management</h3>
+<div class="team">
+<div class="member">Kogul<br>Marketing</div>
+<div class="member">Abinaya<br>Operations</div>
+<div class="member">Autha Lashmi<br>Finance</div>
+</div>
+
+<h3>Technical</h3>
+<div class="team">
+<div class="member">Jeeva</div>
+<div class="member">Sriram</div>
+<div class="member">Kannan</div>
+<div class="member">Loghesh</div>
+<div class="member">Pathima</div>
+<div class="member">Rohit</div>
+</div>
+</section>
+
+<section id="contact">
+<h2>Contact</h2>
+
+<form action="https://formsubmit.co/neothrustechsupport@gmail.com" method="POST">
+<input type="text" name="name" placeholder="Name" required>
+<input type="email" name="email" placeholder="Email" required>
+<textarea name="message" placeholder="Message"></textarea>
+<input type="hidden" name="_captcha" value="false">
+<button>Send</button>
+</form>
+
+<p>📧 neothrustechsupport@gmail.com</p>
+</section>
+
+<!-- CHATBOT -->
+<div class="chatbox">
+<h4>Neo Bot 🤖</h4>
+<div class="chatlog" id="chatlog"></div>
+<input type="text" id="chatInput" placeholder="Ask something...">
+</div>
+
+<script>
+function scrollToSection(){
+document.getElementById("projects").scrollIntoView({behavior:"smooth"});
+}
+
+/* CHATBOT */
+const input=document.getElementById("chatInput");
+const log=document.getElementById("chatlog");
+
+input.addEventListener("keypress",function(e){
+if(e.key==="Enter"){
+let msg=this.value.toLowerCase();
+let reply="We are Neo Thrust Tech 🚀";
+
+if(msg.includes("ai")) reply="We build AI projects!";
+if(msg.includes("ev")) reply="We develop EV systems!";
+if(msg.includes("contact")) reply="Mail: neothrustechsupport@gmail.com";
+
+log.innerHTML += "<p><b>You:</b> "+msg+"</p>";
+log.innerHTML += "<p><b>Bot:</b> "+reply+"</p>";
+log.scrollTop=log.scrollHeight;
+
+this.value="";
+}
+});
+
+/* PARTICLES */
+const canvas=document.getElementById("particles");
+const ctx=canvas.getContext("2d");
+
+function resize(){
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+}
+resize();
+window.addEventListener("resize",resize);
+
+let particles=[];
+for(let i=0;i<80;i++){
+particles.push({
+x:Math.random()*canvas.width,
+y:Math.random()*canvas.height,
+vx:(Math.random()-0.5)*1,
+vy:(Math.random()-0.5)*1
+});
+}
+
+function animate(){
+ctx.clearRect(0,0,canvas.width,canvas.height);
+
+particles.forEach(p=>{
+ctx.fillStyle="white";
+ctx.fillRect(p.x,p.y,2,2);
+
+p.x+=p.vx;
+p.y+=p.vy;
+
+if(p.x<0||p.x>canvas.width)p.vx*=-1;
+if(p.y<0||p.y>canvas.height)p.vy*=-1;
+});
+
+requestAnimationFrame(animate);
+}
+animate();
+</script>
+
+</body>
+</html>
